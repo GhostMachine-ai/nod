@@ -1952,6 +1952,11 @@ export async function reconcileQueuedTurns() {
   for (const row of rows) await sendDrain(undefined, row.thread_id);
 }
 
+export async function sweepTurns(present?: ThreadDependencies['present']) {
+  await sweepExpiredTurns(present).catch((error) => logFailure('turn_lease_sweep', error));
+  await reconcileQueuedTurns().catch((error) => logFailure('thread_drain_failed', error));
+}
+
 async function takeQueuedMessages(turnId: string, sessionId: string, channel: string) {
   return transaction(async (client) => {
     const thread = await lockThread(client);

@@ -220,11 +220,10 @@ import {
   reactToAssistantMessage,
   resumeAfterConnection,
   resumeAfterPayment,
-  reconcileQueuedTurns,
   startThreadWorkers,
   stopSignal,
   stopThreadWorkers,
-  sweepExpiredTurns,
+  sweepTurns,
   withTurnLock,
   workOrigin,
   type TurnRef,
@@ -1358,8 +1357,7 @@ async function initializeApplication(
     },
     sweep: async () => {
       await sweepArtifacts();
-      await sweepExpiredTurns().catch((error) => logFailure('turn_lease_sweep', error));
-      await reconcileQueuedTurns().catch((error) => logFailure('thread_drain_failed', error));
+      await sweepTurns();
       await tasks.wakeDue().catch((error) => logFailure('task_wake', error));
     },
     minute: () =>
