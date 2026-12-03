@@ -17,6 +17,7 @@ Each server has one assistant and one owner. Everyone with its access token can 
 - [Deploy on boxd](/deploy/boxd/): use a community guide with its test scope, managed HTTPS setup, and operating limits.
 - [Host on a Mac mini](/deploy/mac-mini/): run the same stack on your own Mac.
 - [Back up and update a server](/deploy/server-operations/): preserve your data, restore it, and manage updates.
+- [Host seats for other people](/deploy/managed/): run one isolated server for each person behind a shared proxy.
 - [Configuration reference](/deploy/configuration/): environment variables, defaults, and precedence.
 - [The desktop app](/deploy/desktop-app/): local runtime, data storage, and updates.
 - [Analytics](/deploy/analytics/): what Nod collects and how to control it.
