@@ -1,0 +1,7 @@
+seat-one.example.com {
+	reverse_proxy 127.0.0.1:4311
+}
+
+seat-two.example.com {
+	reverse_proxy 127.0.0.1:4312
+}
